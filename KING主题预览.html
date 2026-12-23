@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN" data-agy-theme="king" data-agy-seed="throne" data-agy-mode="dark">
+<head>
+<meta charset="utf-8">
+<title>KING Throne · Antigravity 桌面端主题实时预览</title>
+<link rel="stylesheet" href="components/plugins/agy-king-theme/sidecars/theme_engine/runtime/themes/king-tokens.css">
+<link rel="stylesheet" href="components/plugins/agy-king-theme/sidecars/theme_engine/runtime/themes/king-wallpapers.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--king-void);color:var(--king-ink);font-family:var(--king-font);min-height:100vh;display:flex;flex-direction:column}
+.topbar{height:40px;background:var(--king-void);border-bottom:1px solid var(--king-border);display:flex;align-items:center;gap:10px;padding:0 16px;font-size:13px}
+.topbar .brand{font-weight:600;color:var(--king-ink-max);margin-right:8px}
+.pill{padding:4px 10px;border-radius:6px;border:1px solid var(--king-border);background:var(--king-throne);color:var(--king-ink);cursor:pointer;font:inherit;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.pill:hover{background:var(--king-elevated);color:var(--king-ink-max)}
+.pill.active{border-color:var(--king-cyan);background:color-mix(in srgb,var(--king-royal) 24%,var(--king-throne));color:var(--king-ink-max);font-weight:600}
+.dot{width:9px;height:9px;border-radius:999px;display:inline-block}
+.spacer{flex:1}
+.shell{flex:1;display:grid;grid-template-columns:230px 1fr 290px;gap:10px;padding:10px;background:var(--king-void)}
+.sidebar{display:flex;flex-direction:column;gap:4px;padding:8px 6px}
+.sec{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--king-cyan);padding:10px 10px 4px}
+.nav{padding:7px 10px;border-radius:7px;font-size:13.5px;color:var(--king-ink);cursor:default}
+.nav:hover{background:var(--king-elevated);color:var(--king-ink-max)}
+.nav.on{background:color-mix(in srgb,var(--king-royal) 20%,var(--king-abyss));color:var(--king-cyan);font-weight:600;box-shadow:inset 2px 0 0 var(--king-royal)}
+.panel{position:relative;border-radius:12px;background:var(--king-abyss);border:1px solid var(--king-border);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:24px 28px}
+.wp-toolbar{background:var(--king-abyss);border-bottom:1px solid var(--king-border);display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:7px 16px;font-size:12px;color:var(--king-ink-2)}
+.wp-ctrl{display:inline-flex;align-items:center;gap:6px}
+.wp-ctrl input[type="range"]{width:96px;accent-color:var(--king-royal);cursor:pointer}
+.wp-ctrl b{min-width:34px;font-variant-numeric:tabular-nums;color:var(--king-ink-max);font-weight:500}
+.panel-wp{position:absolute;inset:0;background-image:var(--king-wallpaper,none);background-size:cover;background-position:center var(--king-wp-pos-y,20%);opacity:var(--king-wp-opacity);filter:blur(var(--king-wp-blur,0px)) brightness(calc(1 - var(--king-wp-dim,0)));transform:scale(var(--king-wp-scale,1));transition:opacity .25s ease,filter .18s ease,transform .18s ease;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.9) 14%,rgba(0,0,0,.55) 38%,rgba(0,0,0,.22) 58%,rgba(0,0,0,.06) 74%,transparent 88%)}
+html[data-agy-seed="clean"] .panel-wp,html[data-agy-wp-off="1"] .panel-wp{background-image:radial-gradient(65% 45% at 50% 0%,color-mix(in srgb,var(--king-royal) 28%,transparent),transparent 72%);opacity:1;filter:none;transform:none;-webkit-mask-image:none}
+.panel>*:not(.panel-wp){position:relative;z-index:1}
+.hero{text-align:center;margin-top:24px}
+.hero h1{margin:0;font-size:28px;font-weight:600;color:var(--king-ink-max);text-shadow:0 2px 18px color-mix(in srgb,var(--king-void) 85%,transparent)}
+.hero p{margin:6px 0 0;color:var(--king-muted);font-size:13.5px}
+.chat{display:flex;flex-direction:column;gap:14px;max-width:680px;width:100%;margin:18px auto}
+.bubble-frame{align-self:flex-end;padding:1px;border-radius:10px;background:linear-gradient(135deg,var(--king-border-hi),var(--king-border));max-width:78%}
+.bubble{background:var(--king-throne);color:var(--king-ink-max);border-radius:9px;padding:10px 14px;font-size:14px}
+.inline-chip{display:inline-block;padding:1px 6px;border-radius:5px;background:color-mix(in srgb,var(--king-royal) 22%,transparent);color:var(--king-cyan);font-size:12.5px}
+pre{margin:0;background:var(--king-void);border:1px solid var(--king-border);border-radius:8px;padding:12px 14px;font:13px/1.6 var(--king-mono);overflow:auto}
+.k{color:#4B8BFF}.f{color:#59D2FF}.s{color:#8AD8FF}.c{color:#627294}.n{color:#9D8FFF}.cl{color:#C9D8FF}
+html[data-agy-mode="light"] .k{color:#003BA8}html[data-agy-mode="light"] .f{color:#005CC8}html[data-agy-mode="light"] .s{color:#006B9E}html[data-agy-mode="light"] .c{color:#6E7B96}html[data-agy-mode="light"] .n{color:#4D32CC}html[data-agy-mode="light"] .cl{color:#263B6E}
+.composer-frame{max-width:680px;width:100%;margin:0 auto;padding:1px;border-radius:12px;background:linear-gradient(135deg,var(--king-royal),var(--king-cyan));box-shadow:0 6px 28px -8px color-mix(in srgb,var(--king-royal) 45%,transparent)}
+.composer{background:var(--king-throne);border-radius:11px;padding:12px 14px}
+.composer-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;color:var(--king-muted)}
+.btn{background:var(--king-royal);color:var(--king-on-primary);border:0;border-radius:7px;padding:6px 14px;font-weight:600;cursor:pointer}
+.sidecar{border-radius:12px;background:var(--king-abyss);border:1px solid var(--king-border);padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--king-throne);border:1px solid var(--king-border);border-radius:10px;padding:12px}
+.card h3{margin:0 0 8px;font-size:12.5px;color:var(--king-cyan);text-transform:uppercase;letter-spacing:.06em}
+.sw-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sw{height:38px;border-radius:7px;padding:6px 8px;font:11.5px var(--king-mono);display:flex;align-items:flex-end;border:1px solid rgb(255 255 255/.12)}
+.bar{height:6px;border-radius:99px;background:var(--king-elevated);overflow:hidden;margin-top:6px}
+.bar>i{display:block;height:100%;width:64%;background:linear-gradient(90deg,var(--king-royal),var(--king-cyan))}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="brand">Antigravity · Theme</span>
+  <button class="pill seed-btn active" data-seed="throne" onclick="setSeed('throne')"><i class="dot" style="background:#0062F0"></i>王座 Throne</button>
+  <button class="pill seed-btn" data-seed="skyfall" onclick="setSeed('skyfall')"><i class="dot" style="background:#2ED3FF"></i>天坠 Skyfall</button>
+  <button class="pill seed-btn" data-seed="yuki-starry" onclick="setSeed('yuki-starry')"><i class="dot" style="background:#6B78FF"></i>白音·星海</button>
+  <button class="pill seed-btn" data-seed="yuki-glacier" onclick="setSeed('yuki-glacier')"><i class="dot" style="background:#45B8FF"></i>白音·冰蓝花笼</button>
+  <button class="pill seed-btn" data-seed="yuki-manor" onclick="setSeed('yuki-manor')"><i class="dot" style="background:#C93B5B"></i>白音·红绒书房</button>
+  <button class="pill seed-btn" data-seed="yuki-glitch" onclick="setSeed('yuki-glitch')"><i class="dot" style="background:#FF6B3D"></i>白音·故障电音</button>
+  <button class="pill seed-btn" data-seed="yuki-maid" onclick="setSeed('yuki-maid')"><i class="dot" style="background:#27A8B8"></i>白音·苍青雪影</button>
+  <button class="pill seed-btn" data-seed="yuki-twins" onclick="setSeed('yuki-twins')"><i class="dot" style="background:#E84C6B"></i>白音·双子音律</button>
+  <button class="pill seed-btn" data-seed="yuki-trio" onclick="setSeed('yuki-trio')"><i class="dot" style="background:#F0B43B"></i>白音·晴光三人</button>
+  <span class="spacer"></span>
+  <button class="pill" id="modeBtn" onclick="toggleMode()">切换浅色</button>
+</div>
+<div class="wp-toolbar">
+  <button class="pill" onclick="shuffleSeed()">🎲 随机换一张</button>
+  <button class="pill active" id="wpToggleBtn" onclick="toggleWp()">壁纸：开</button>
+  <label class="wp-ctrl">可见度 <input id="wpOpacity" type="range" min="10" max="100" value="58" oninput="updateWp('opacity',this.value)"><b id="wpOpacityVal">58%</b></label>
+  <label class="wp-ctrl">模糊度 <input id="wpBlur" type="range" min="0" max="20" value="0" oninput="updateWp('blur',this.value)"><b id="wpBlurVal">0px</b></label>
+  <label class="wp-ctrl">压暗 <input id="wpDim" type="range" min="0" max="75" value="0" oninput="updateWp('dim',this.value)"><b id="wpDimVal">0%</b></label>
+  <label class="wp-ctrl">位置 <input id="wpPosY" type="range" min="0" max="100" value="20" oninput="updateWp('posY',this.value)"><b id="wpPosYVal">20%</b></label>
+  <span class="spacer"></span>
+  <button class="pill" onclick="resetWp()">↺ 重置</button>
+</div>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="nav on">＋ 新对话</div>
+    <div class="sec">项目</div>
+    <div class="nav">主题</div>
+    <div class="nav">king-antigravity-themes</div>
+    <div class="sec">最近对话</div>
+    <div class="nav">KING 桌面端主题设计</div>
+    <div class="nav">参考 antigravity-themes 改善</div>
+    <div class="spacer"></div>
+    <div class="nav">⚙ 外观与设置</div>
+  </aside>
+  <main class="panel">
+    <div class="panel-wp"></div>
+    <div class="hero">
+      <h1 id="title">KING · 王座 Throne</h1>
+      <p id="subtitle">皇家蓝 × 深渊海军蓝 × 银灰 × 青色瞳光 · 自动适配深浅色与 Swarm 侧边栏</p>
+    </div>
+    <div class="chat">
+      <div class="bubble-frame"><div class="bubble">参考 <span class="inline-chip">@antigravity-themes</span> 把主题改善为可立即生效的完整主题包</div></div>
+      <pre><span class="c">// KING Throne Syntax Palette</span>
+<span class="k">export const</span> <span class="cl">Throne</span> = <span class="f">crown</span>({
+  <span class="f">curtain</span>: <span class="s">"#0062F0"</span>,
+  <span class="f">eyeGlow</span>: <span class="s">"#2ED3FF"</span>,
+  <span class="f">variants</span>: <span class="n">5</span>,
+});</pre>
+    </div>
+    <div class="composer-frame">
+      <div class="composer">
+        <div style="color:var(--king-ink-max);font-size:14px">向 Antigravity 提问，按 Ctrl+Shift+F12 快速切换主题…</div>
+        <div class="composer-row"><span>主题已就绪 · 2.5k in · 358 out</span><button class="btn">发送</button></div>
+      </div>
+    </div>
+  </main>
+  <aside class="sidecar">
+    <div class="card">
+      <h3>Swarm / Context 侧边栏</h3>
+      <div style="font-size:12.5px;color:var(--king-ink-2)">上下文占用：64% · 128k / 200k</div>
+      <div class="bar"><i></i></div>
+    </div>
+    <div class="card">
+      <h3>原图取色色板</h3>
+      <div class="sw-grid" id="swGrid">
+        <div class="sw" style="background:#0062F0;color:#fff">#0062F0</div>
+        <div class="sw" style="background:#2ED3FF;color:#050814">#2ED3FF</div>
+        <div class="sw" style="background:#080E22;color:#D4DCEB">#080E22</div>
+        <div class="sw" style="background:#7B6CFF;color:#fff">#7B6CFF</div>
+        <div class="sw" style="background:#3ED9B8;color:#050814">#3ED9B8</div>
+        <div class="sw" style="background:#FF5470;color:#fff">#FF5470</div>
+      </div>
+    </div>
+  </aside>
+</div>
+<script>
+const THEMES={
+  throne:{name:'KING · 王座 Throne',desc:'皇家蓝 × 深渊海军蓝 × 银灰 × 青色瞳光',sw:['#1E6BFF','#2ED3FF','#080E22','#7B6CFF','#3ED9B8','#FF5470']},
+  skyfall:{name:'KING · 天坠 Skyfall',desc:'冰青霓光 × 深渊王座 × 皇家蓝高光',sw:['#2ED3FF','#1E6BFF','#080E22','#7B6CFF','#3ED9B8','#FF5470']},
+  'yuki-starry':{name:'白音 · 星海 Starry',desc:'宇宙靛蓝 × 星光紫蓝 × 冰川青',sw:['#5B6BFF','#8CE2FF','#0B0D20','#A77BFF','#3ED9B8','#FF5470']},
+  'yuki-glacier':{name:'白音 · 冰蓝花笼 Glacier',desc:'冰川午夜 × 晶透冰蓝 × 霜雾青',sw:['#2AA4F4','#7EEBFF','#091626','#5E7BFF','#3ED9B8','#FF5470']},
+  'yuki-manor':{name:'白音 · 红绒书房 Manor',desc:'绯红丝绒 × 红木深棕 × 复古黄铜金',sw:['#C93B5B','#E6B87A','#1A1016','#E06C88','#4FD1A5','#FF617A']},
+  'yuki-glitch':{name:'白音 · 故障电音 Glitch',desc:'碳黑曜石 × 色散朱橙 × 赛博电青',sw:['#FF6B3D','#00E5FF','#101218','#FFB347','#39E2B6','#FF4769']},
+  'yuki-maid':{name:'白音 · 苍青雪影 Maid',desc:'冬松午夜 × 缎带苍青 × 晶体冰雾',sw:['#1F9EB0','#6CEBFF','#0A181F','#8CA8FF','#3ED9B8','#FF5470']},
+  'yuki-twins':{name:'白音 · 双子音律 Twins',desc:'星夜紫 × 绯红丝带 × 苍蓝冰瞳',sw:['#E84C6B','#57D8FF','#14101F','#B99BFF','#3ED9B8','#FF5470']},
+  'yuki-trio':{name:'白音 · 晴光三人 Trio',desc:'暖金晴光 × 薄荷水色 × 薰衣草紫',sw:['#F0B43B','#6BE8DC','#181421','#B58CFF','#3ED9B8','#FF5470']},
+};
+const WP_POOL=Object.keys(THEMES);
+let wpOn=true,curSeed='throne',customOpacity=null;
+function renderSwatches(s){
+  const list=THEMES[s].sw;
+  document.getElementById('swGrid').innerHTML=list.map((c,i)=>`<div class="sw" style="background:${c};color:${i===2?'#E6ECF5':(i===1||i===4?'#081018':'#fff')}">${c}</div>`).join('');
+}
+function setSeed(s){
+  curSeed=s;
+  const info=THEMES[s]||THEMES.throne;
+  document.documentElement.setAttribute('data-agy-seed',s);
+  document.getElementById('title').textContent=info.name;
+  document.getElementById('subtitle').textContent=info.desc+' · 自动适配深浅色与 Swarm 侧边栏';
+  document.querySelectorAll('.topbar .seed-btn').forEach(b=>b.classList.toggle('active',b.dataset.seed===s));
+  renderSwatches(s);
+  if(!wpOn)setWpOn(true);
+  else syncWpBtn();
+}
+function shuffleSeed(){
+  const list=WP_POOL.filter(x=>x!==curSeed);
+  const next=list[Math.floor(Math.random()*list.length)];
+  setSeed(next);
+}
+function syncWpBtn(){
+  const btn=document.getElementById('wpToggleBtn');
+  btn.textContent=wpOn?'壁纸：开':'壁纸：关';
+  btn.classList.toggle('active',wpOn);
+}
+function setWpOn(on){
+  wpOn=on;
+  if(wpOn)document.documentElement.removeAttribute('data-agy-wp-off');
+  else document.documentElement.setAttribute('data-agy-wp-off','1');
+  syncWpBtn();
+}
+function toggleWp(){setWpOn(!wpOn)}
+function updateWp(k,v){
+  const r=document.documentElement,n=Number(v);
+  if(k==='opacity'){customOpacity=n;r.style.setProperty('--king-wp-opacity',(n/100).toFixed(2));document.getElementById('wpOpacityVal').textContent=n+'%'}
+  else if(k==='blur'){r.style.setProperty('--king-wp-blur',n+'px');r.style.setProperty('--king-wp-scale',n>0?(1+n*0.008).toFixed(3):'1');document.getElementById('wpBlurVal').textContent=n+'px'}
+  else if(k==='dim'){r.style.setProperty('--king-wp-dim',(n/100).toFixed(2));document.getElementById('wpDimVal').textContent=n+'%'}
+  else if(k==='posY'){r.style.setProperty('--king-wp-pos-y',n+'%');document.getElementById('wpPosYVal').textContent=n+'%'}
+}
+function resetWp(){
+  const r=document.documentElement;
+  customOpacity=null;
+  ['--king-wp-opacity','--king-wp-blur','--king-wp-scale','--king-wp-dim','--king-wp-pos-y'].forEach(p=>r.style.removeProperty(p));
+  const defOp=r.getAttribute('data-agy-mode')==='light'?42:58;
+  document.getElementById('wpOpacity').value=defOp;document.getElementById('wpOpacityVal').textContent=defOp+'%';
+  document.getElementById('wpBlur').value=0;document.getElementById('wpBlurVal').textContent='0px';
+  document.getElementById('wpDim').value=0;document.getElementById('wpDimVal').textContent='0%';
+  document.getElementById('wpPosY').value=20;document.getElementById('wpPosYVal').textContent='20%';
+  setWpOn(true);
+}
+function toggleMode(){
+  const r=document.documentElement;
+  const next=r.getAttribute('data-agy-mode')==='light'?'dark':'light';
+  r.setAttribute('data-agy-mode',next);
+  document.getElementById('modeBtn').textContent=next==='light'?'切换深色':'切换浅色';
+  if(customOpacity===null){const defOp=next==='light'?42:58;document.getElementById('wpOpacity').value=defOp;document.getElementById('wpOpacityVal').textContent=defOp+'%'}
+}
+</script>
+</body>
+</html>
