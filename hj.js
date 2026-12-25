@@ -10,8 +10,8 @@
 // @icon         https://kittymao.xyz/favicon.ico
 // @grant        none
 // @run-at       document-start
-// @downloadURL  https://file.kittymao.xyz/file/hj.user.js
-// @updateURL    https://file.kittymao.xyz/file/hj.meta.js
+// @downloadURL  https://github.com/soulmatelh/freeFQ/blob/main/hj.js
+// @updateURL    https://github.com/soulmatelh/freeFQ/blob/main/hj.js
 // ==/UserScript==
 (function() {
 	! function e(t) {
